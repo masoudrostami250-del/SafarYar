@@ -30,11 +30,23 @@ func _process(delta: float) -> void:
             launching = false
             status_label.text = "مدار زمین | پرواز آزاد"
     ship.position += velocity * delta
+    camera.position = ship.position + Vector3(sin(yaw) * 10.0, 3.0 + pitch * 4.0, cos(yaw) * 10.0)
+    camera.look_at(ship.position, Vector3.UP)
     for i in scouts.size():
         if detached:
             scouts[i].position = ship.position + Vector3((-1.0 if i == 0 else 1.0) * (2.0 + sin(Time.get_ticks_msec() * 0.001) * 0.25), 0.0, 0.0)
         else:
             scouts[i].position = ship.position + Vector3(-0.9 if i == 0 else 0.9, -0.2, 0.0)
+
+func _unhandled_input(event: InputEvent) -> void:
+    if event is InputEventScreenDrag:
+        yaw -= event.relative.x * 0.004
+        pitch = clampf(pitch - event.relative.y * 0.004, -0.8, 0.8)
+        _steer()
+    elif event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+        yaw -= event.relative.x * 0.004
+        pitch = clampf(pitch - event.relative.y * 0.004, -0.8, 0.8)
+        _steer()
 
 func _make_world() -> void:
     var world_env := WorldEnvironment.new()
@@ -195,7 +207,8 @@ func _toggle_scouts() -> void:
 
 func _steer() -> void:
     ship.rotation.y = yaw
-    camera.rotation.y = yaw * 0.45
+    camera.position = ship.position + Vector3(sin(yaw) * 10.0, 3.0 + pitch * 4.0, cos(yaw) * 10.0)
+    camera.look_at(ship.position, Vector3.UP)
 
 func _load_earth_texture() -> void:
     earth_http = HTTPRequest.new()
