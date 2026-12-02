@@ -51,13 +51,13 @@ jobs:
 
       - name: Export Android APK
         run: |
-          Godot_v4.4.1-stable_linux.x86_64 --headless --path godot --export-debug "Android" EstegamatSpace-Godot.apk
-          test -s EstegamatSpace-Godot.apk
+          Godot_v4.4.1-stable_linux.x86_64 --headless --path godot --export-debug "Android" godot/EstegamatSpace-Godot.apk
+          test -s godot/EstegamatSpace-Godot.apk
 
       - name: Upload Godot APK
         uses: actions/upload-artifact@v4
         with:
           name: EstegamatSpace-Godot-Android
-          path: EstegamatSpace-Godot.apk
+          path: godot/EstegamatSpace-Godot.apk
           if-no-files-found: error
           retention-days: 14
