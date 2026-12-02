@@ -57,7 +57,7 @@ public class SpaceRenderer implements GLSurfaceView.Renderer {
     }
     @Override public void onDrawFrame(GL10 gl){
         GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT|GLES20.GL_DEPTH_BUFFER_BIT);
-        synchronized(this){double y=Math.toRadians(yaw),p=Math.toRadians(pitch);float cx=moveX+(float)(Math.sin(y)*Math.cos(p)*distance),cy=moveY+(float)(Math.sin(p)*distance),cz=moveZ+(float)(Math.cos(y)*Math.cos(p)*distance);Matrix.setLookAtM(view,0,cx,cy,cz,moveX,moveY,moveZ,0,1,0);}
+        synchronized(this){if(destination==4){Matrix.setLookAtM(view,0,0,2.5f,19,0,0,0,0,1,0);}else{double y=Math.toRadians(yaw),p=Math.toRadians(pitch);float cx=moveX+(float)(Math.sin(y)*Math.cos(p)*distance),cy=moveY+(float)(Math.sin(p)*distance),cz=moveZ+(float)(Math.cos(y)*Math.cos(p)*distance);Matrix.setLookAtM(view,0,cx,cy,cz,moveX,moveY,moveZ,0,1,0);}}
         Matrix.multiplyMM(vp,0,projection,0,view,0);GLES20.glUseProgram(program);
         GLES20.glUniformMatrix4fv(matrixHandle,1,false,vp,0);GLES20.glUniform4f(colorHandle,.65f,.76f,1,1);GLES20.glEnableVertexAttribArray(position);GLES20.glVertexAttribPointer(position,3,GLES20.GL_FLOAT,false,0,starBuffer);GLES20.glDrawArrays(GLES20.GL_POINTS,0,800);GLES20.glDisableVertexAttribArray(position);
         float t=(System.currentTimeMillis()-start)/1000f;
