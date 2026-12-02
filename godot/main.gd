@@ -221,6 +221,7 @@ func _apply_earth_texture(path: String) -> void:
     var image := Image.load_from_file(path)
     if image == null or image.is_empty():
         return
+    image.resize(2048, 1024, Image.INTERPOLATE_LANCZOS)
     var texture := ImageTexture.create_from_image(image)
     var mat := StandardMaterial3D.new()
     mat.albedo_texture = texture
