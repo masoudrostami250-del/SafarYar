@@ -23,6 +23,7 @@ public class SpaceRenderer implements GLSurfaceView.Renderer {
     public synchronized void zoom(float z){distance=Math.max(2.2f,Math.min(65f,distance+z));}
     public synchronized void move(float x,float y,float z){moveX=Math.max(-25,Math.min(25,moveX+x));moveY=Math.max(-25,Math.min(25,moveY+y));moveZ=Math.max(-25,Math.min(25,moveZ+z));}
     public synchronized void setDestination(int d){destination=d;moveX=moveY=moveZ=0;distance=(d==0?18:d==1?12:d==2?30:10);}
+    public synchronized void startLaunch(){destination=4;launchStart=System.currentTimeMillis();moveX=moveY=moveZ=0;distance=19;}
 
     @Override public void onSurfaceCreated(GL10 gl,EGLConfig config){
         GLES20.glClearColor(.002f,.004f,.018f,1); GLES20.glEnable(GLES20.GL_DEPTH_TEST);
