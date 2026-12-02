@@ -8,6 +8,7 @@ public class SpaceView extends GLSurfaceView {
     public void setDestination(int d){renderer.setDestination(d);}
     public void setEarthBitmap(android.graphics.Bitmap bitmap){queueEvent(()->renderer.setEarthBitmap(bitmap));}
     public void startLaunch(){renderer.startLaunch();}
+    public boolean toggleScouts(){return renderer.toggleScouts();}
     public void move(float x,float y,float z){renderer.move(x,y,z);}
     @Override public boolean onTouchEvent(MotionEvent e){
         if(e.getPointerCount()==1){if(e.getAction()==MotionEvent.ACTION_DOWN){oldX=e.getX();oldY=e.getY();return true;}if(e.getAction()==MotionEvent.ACTION_MOVE){renderer.rotate(e.getX()-oldX,e.getY()-oldY);oldX=e.getX();oldY=e.getY();return true;}}
