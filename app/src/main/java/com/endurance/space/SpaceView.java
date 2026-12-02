@@ -6,6 +6,7 @@ public class SpaceView extends GLSurfaceView {
     private final SpaceRenderer renderer; private float oldX,oldY,oldDistance;
     public SpaceView(Context c){super(c);setEGLContextClientVersion(2);renderer=new SpaceRenderer();setRenderer(renderer);setRenderMode(GLSurfaceView.RENDERMODE_CONTINUOUSLY);}
     public void setDestination(int d){renderer.setDestination(d);}
+    public void startLaunch(){renderer.startLaunch();}
     public void move(float x,float y,float z){renderer.move(x,y,z);}
     @Override public boolean onTouchEvent(MotionEvent e){
         if(e.getPointerCount()==1){if(e.getAction()==MotionEvent.ACTION_DOWN){oldX=e.getX();oldY=e.getY();return true;}if(e.getAction()==MotionEvent.ACTION_MOVE){renderer.rotate(e.getX()-oldX,e.getY()-oldY);oldX=e.getX();oldY=e.getY();return true;}}
