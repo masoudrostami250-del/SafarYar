@@ -15,6 +15,7 @@ public class SpaceRenderer implements GLSurfaceView.Renderer {
     private int destination=0;
     private float yaw=22, pitch=12, distance=13, moveX=0, moveY=0, moveZ=0;
     private long start;
+    private long launchStart;
     private Mesh sphere, ring, ship;
     private static class Mesh { FloatBuffer data; int count; Mesh(float[] a){count=a.length/3;data=ByteBuffer.allocateDirect(a.length*4).order(ByteOrder.nativeOrder()).asFloatBuffer();data.put(a).position(0);} }
 
