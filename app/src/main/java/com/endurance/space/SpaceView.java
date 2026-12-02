@@ -6,6 +6,7 @@ public class SpaceView extends GLSurfaceView {
     private final SpaceRenderer renderer; private float oldX,oldY,oldDistance;
     public SpaceView(Context c){super(c);setEGLContextClientVersion(2);renderer=new SpaceRenderer();setRenderer(renderer);setRenderMode(GLSurfaceView.RENDERMODE_CONTINUOUSLY);}
     public void setDestination(int d){renderer.setDestination(d);}
+    public void setEarthBitmap(android.graphics.Bitmap bitmap){queueEvent(()->renderer.setEarthBitmap(bitmap));}
     public void startLaunch(){renderer.startLaunch();}
     public void move(float x,float y,float z){renderer.move(x,y,z);}
     @Override public boolean onTouchEvent(MotionEvent e){
