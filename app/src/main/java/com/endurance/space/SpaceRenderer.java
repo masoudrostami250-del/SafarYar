@@ -95,11 +95,11 @@ public class SpaceRenderer implements GLSurfaceView.Renderer {
     }
     @Override public void onDrawFrame(GL10 gl){
         GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT|GLES20.GL_DEPTH_BUFFER_BIT);
-        synchronized(this){if(destination==4){Matrix.setLookAtM(view,0,0,2.5f,19,0,0,0,0,1,0);}else{double y=Math.toRadians(yaw),p=Math.toRadians(pitch);float cx=moveX+(float)(Math.sin(y)*Math.cos(p)*distance),cy=moveY+(float)(Math.sin(p)*distance),cz=moveZ+(float)(Math.cos(y)*Math.cos(p)*distance);Matrix.setLookAtM(view,0,cx,cy,cz,moveX,moveY,moveZ,0,1,0);}}
+        synchronized(this){if(destination==4){float la=Math.min(22f,Math.max(0,(System.currentTimeMillis()-launchStart)/1000f*1.25f));Matrix.setLookAtM(view,0,0,la+3.0f,19,0,la,0,0,1,0);}else{double y=Math.toRadians(yaw),p=Math.toRadians(pitch);float cx=moveX+(float)(Math.sin(y)*Math.cos(p)*distance),cy=moveY+(float)(Math.sin(p)*distance),cz=moveZ+(float)(Math.cos(y)*Math.cos(p)*distance);Matrix.setLookAtM(view,0,cx,cy,cz,moveX,moveY,moveZ,0,1,0);}}
         Matrix.multiplyMM(vp,0,projection,0,view,0);GLES20.glUseProgram(program);
         GLES20.glUniformMatrix4fv(matrixHandle,1,false,vp,0);GLES20.glUniform4f(colorHandle,.65f,.76f,1,1);GLES20.glEnableVertexAttribArray(position);GLES20.glVertexAttribPointer(position,3,GLES20.GL_FLOAT,false,0,starBuffer);GLES20.glDrawArrays(GLES20.GL_POINTS,0,800);GLES20.glDisableVertexAttribArray(position);
         float t=(System.currentTimeMillis()-start)/1000f;
-        if(destination==4){float elapsed=Math.max(0,(System.currentTimeMillis()-launchStart)/1000f);float altitude=Math.min(22f,elapsed*1.25f);drawEarth(t*2.0f);draw(ship,0,-1.2f+altitude,0,.62f,.62f,1.35f,.78f,.82f,.9f,0);draw(ship,-.85f,-1.8f+altitude,0,.18f,.18f,.42f,.9f,.42f,.18f,0);draw(ship,.85f,-1.8f+altitude,0,.18f,.18f,.42f,.9f,.42f,.18f,0);}
+        if(destination==4){float elapsed=Math.max(0,(System.currentTimeMillis()-launchStart)/1000f);float altitude=Math.min(22f,elapsed*1.25f);drawEarth(t*2.0f);draw(ship,0,.35f+altitude,0,.62f,.62f,1.35f,.78f,.82f,.9f,0);draw(ship,-.85f,-.15f+altitude,0,.18f,.18f,.42f,.78f,.82f,.88f,0);draw(ship,.85f,-.15f+altitude,0,.18f,.18f,.42f,.78f,.82f,.88f,0);}
         else if(destination==0){draw(sphere,0,0,0,2.1f,2.1f,2.1f,1,.62f,.18f,0);draw(sphere,5,0,0,.7f,.7f,.7f,.3f,.6f,1,t*12);draw(sphere,8,0,-1,1,1,1,.75f,.5f,.2f,t*7);draw(ring,8,0,-1,1,1,1,.7f,.62f,.38f,0);}
         else if(destination==1){draw(sphere,0,0,0,2,2,2,.78f,.58f,.32f,t*2);draw(ring,0,0,0,1,1,1,.8f,.72f,.5f,0);draw(sphere,3.1f,.2f,0,.13f,.13f,.13f,.7f,.8f,.9f,t*25);draw(sphere,-3.5f,-.1f,0,.1f,.1f,.1f,.65f,.7f,.85f,t*18);}
         else if(destination==2){draw(sphere,0,0,0,5,5,5,.3f,.48f,.9f,t*.2f);draw(sphere,3,1,0,1.3f,1.3f,1.3f,.55f,.65f,1,-t*3);}
