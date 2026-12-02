@@ -30,6 +30,7 @@ public class MainActivity extends Activity {
   root.addView(destinations);
   LinearLayout actions=new LinearLayout(this);actions.setGravity(Gravity.CENTER);actions.setBackgroundColor(Color.rgb(6,12,27));
   Button launch=button("پرتاب از زمین");launch.setOnClickListener(v->{space.startLaunch();status.setText("مرحله پرتاب آغاز شد؛ صعود نمایشی به مدار.");});actions.addView(launch,new LinearLayout.LayoutParams(0,-2,1));
+  Button separate=button("جداسازی ناوچه‌ها");separate.setOnClickListener(v->{boolean detached=space.toggleScouts();separate.setText(detached?"اتصال ناوچه‌ها":"جداسازی ناوچه‌ها");status.setText(detached?"دو ناوچه از سفینهٔ اصلی جدا شدند.":"ناوچه‌ها به سفینهٔ اصلی متصل شدند.");});actions.addView(separate,new LinearLayout.LayoutParams(0,-2,1));
   Button audio=button("انتخاب موسیقی");audio.setOnClickListener(v->{Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT);pick.addCategory(Intent.CATEGORY_OPENABLE);pick.setType("audio/*");startActivityForResult(pick,PICK_AUDIO);});actions.addView(audio,new LinearLayout.LayoutParams(0,-2,1));
   root.addView(actions);
   LinearLayout controls=new LinearLayout(this);controls.setGravity(Gravity.CENTER);controls.setBackgroundColor(Color.rgb(6,12,27));
